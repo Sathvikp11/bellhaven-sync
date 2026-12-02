@@ -31,6 +31,10 @@ class CRMClient:
             batch = resp.json()
             if isinstance(batch, dict):
                 batch = batch.get("accounts", batch.get("data", []))
+            for account in batch:
+                # Some records carry account_id instead of id.
+                if "id" not in account and account.get("account_id"):
+                    account["id"] = account["account_id"]
             accounts.extend(batch)
             if len(batch) < page_size:
                 break
