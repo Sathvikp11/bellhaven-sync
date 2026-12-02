@@ -2415,7 +2415,7 @@
     "reason": "Website lists this community; no CRM account at this street in this city."
   },
   {
-    "id": 1008,
+    "id": 1009,
     "type": "duplicate",
     "account_id": "0017JP8Z1UQ763BVK3",
     "account_name": "Millstone Care of Sandusky",
@@ -2470,7 +2470,60 @@
     "reason": "2715 Columbus Ave, Sandusky OH 44870 -- same normalized address as survivor Bellhaven of Sandusky (001SXSF4ELF0Z2LGDM)."
   },
   {
-    "id": 2002,
+    "id": 2001,
+    "type": "needs_review",
+    "account_id": "001DCA9C444123D1C3",
+    "account_name": "Amberly Manor",
+    "location_url": null,
+    "evidence": {
+      "website": null,
+      "crm": {
+        "account_id": "001DCA9C444123D1C3",
+        "name": "Amberly Manor",
+        "parent_id": "0015QAPLGS3FVYEEEM",
+        "parent_name": "Bellhaven Senior Living (Parent Account)",
+        "billing_street": "4390 Darrow Rd",
+        "billing_city": "Hudson",
+        "billing_state": "OH",
+        "billing_zip": "44236",
+        "care_type": "Assisted Living",
+        "status": "Active",
+        "phone": "(330) 228-4392",
+        "lifetime_revenue": 0,
+        "outstanding_ar": 0,
+        "chow_current_account": "",
+        "duplicate_of_account": "",
+        "note": "",
+        "created_by_candidate": true,
+        "updated_at": "2026-12-02 20:18:21Z",
+        "id": "001DCA9C444123D1C3",
+        "street": "4390 Darrow Rd",
+        "city": "Hudson",
+        "state": "OH",
+        "zip": "44236"
+      }
+    },
+    "changes": {
+      "status": "Needs Review"
+    },
+    "api_calls": [
+      {
+        "method": "PATCH",
+        "path": "/accounts/001DCA9C444123D1C3",
+        "body": {
+          "status": "Needs Review"
+        }
+      }
+    ],
+    "sop_check": {
+      "lifetime_revenue": 0,
+      "outstanding_ar": 0,
+      "chow": false
+    },
+    "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
+  },
+  {
+    "id": 2003,
     "type": "needs_review",
     "account_id": "0011D2P3CWSHMF81C8",
     "account_name": "Bellhaven Court of Altoona",
@@ -2523,7 +2576,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2004,
+    "id": 2005,
     "type": "needs_review",
     "account_id": "001U1750VLVJAGG1S5",
     "account_name": "Bellhaven Gardens of Monroe",
@@ -2576,7 +2629,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2008,
+    "id": 2009,
     "type": "needs_review",
     "account_id": "0015QAPLGS3FVYEEEM",
     "account_name": "Bellhaven Senior Living (Parent Account)",
@@ -2625,7 +2678,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2009,
+    "id": 2010,
     "type": "needs_review",
     "account_id": "001CVBBCSDM7YHN220",
     "account_name": "Bellhaven Shores of Erie",
@@ -2678,7 +2731,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2010,
+    "id": 2011,
     "type": "needs_review",
     "account_id": "0019Y4J61ZBG4R00CD",
     "account_name": "Bellhaven Terrace of Akron",
@@ -2731,7 +2784,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2012,
+    "id": 2013,
     "type": "needs_review",
     "account_id": "0014DHACE6WQU3RMM5",
     "account_name": "Bellhaven Woods of Toledo",
@@ -2784,7 +2837,60 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2014,
+    "id": 2015,
+    "type": "needs_review",
+    "account_id": "0014FD807AC8711F13",
+    "account_name": "Bellhaven at Union Square",
+    "location_url": null,
+    "evidence": {
+      "website": null,
+      "crm": {
+        "account_id": "0014FD807AC8711F13",
+        "name": "Bellhaven at Union Square",
+        "parent_id": "0015QAPLGS3FVYEEEM",
+        "parent_name": "Bellhaven Senior Living (Parent Account)",
+        "billing_street": "118 Union Square Dr",
+        "billing_city": "New Albany",
+        "billing_state": "OH",
+        "billing_zip": "43054",
+        "care_type": "Assisted Living",
+        "status": "Active",
+        "phone": "(330) 519-9639",
+        "lifetime_revenue": 0,
+        "outstanding_ar": 0,
+        "chow_current_account": "",
+        "duplicate_of_account": "",
+        "note": "",
+        "created_by_candidate": true,
+        "updated_at": "2026-12-02 20:18:21Z",
+        "id": "0014FD807AC8711F13",
+        "street": "118 Union Square Dr",
+        "city": "New Albany",
+        "state": "OH",
+        "zip": "43054"
+      }
+    },
+    "changes": {
+      "status": "Needs Review"
+    },
+    "api_calls": [
+      {
+        "method": "PATCH",
+        "path": "/accounts/0014FD807AC8711F13",
+        "body": {
+          "status": "Needs Review"
+        }
+      }
+    ],
+    "sop_check": {
+      "lifetime_revenue": 0,
+      "outstanding_ar": 0,
+      "chow": false
+    },
+    "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
+  },
+  {
+    "id": 2016,
     "type": "needs_review",
     "account_id": "001NXP9X46CWEPSLSV",
     "account_name": "Bellhaven of Ashtabula",
@@ -2837,7 +2943,113 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
+    "id": 2017,
+    "type": "needs_review",
+    "account_id": "001E2F3E412DB5BCB1",
+    "account_name": "Bellhaven of Batavia",
+    "location_url": null,
+    "evidence": {
+      "website": null,
+      "crm": {
+        "account_id": "001E2F3E412DB5BCB1",
+        "name": "Bellhaven of Batavia",
+        "parent_id": "0015QAPLGS3FVYEEEM",
+        "parent_name": "Bellhaven Senior Living (Parent Account)",
+        "billing_street": "2000 Hospital Dr",
+        "billing_city": "Batavia",
+        "billing_state": "OH",
+        "billing_zip": "45103",
+        "care_type": "Skilled Nursing",
+        "status": "Active",
+        "phone": "(231) 698-3092",
+        "lifetime_revenue": 0,
+        "outstanding_ar": 0,
+        "chow_current_account": "",
+        "duplicate_of_account": "",
+        "note": "",
+        "created_by_candidate": true,
+        "updated_at": "2026-12-02 20:18:21Z",
+        "id": "001E2F3E412DB5BCB1",
+        "street": "2000 Hospital Dr",
+        "city": "Batavia",
+        "state": "OH",
+        "zip": "45103"
+      }
+    },
+    "changes": {
+      "status": "Needs Review"
+    },
+    "api_calls": [
+      {
+        "method": "PATCH",
+        "path": "/accounts/001E2F3E412DB5BCB1",
+        "body": {
+          "status": "Needs Review"
+        }
+      }
+    ],
+    "sop_check": {
+      "lifetime_revenue": 0,
+      "outstanding_ar": 0,
+      "chow": false
+    },
+    "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
+  },
+  {
     "id": 2018,
+    "type": "needs_review",
+    "account_id": "001E8922A16EDC29BF",
+    "account_name": "Bellhaven of Carlisle",
+    "location_url": null,
+    "evidence": {
+      "website": null,
+      "crm": {
+        "account_id": "001E8922A16EDC29BF",
+        "name": "Bellhaven of Carlisle",
+        "parent_id": "0015QAPLGS3FVYEEEM",
+        "parent_name": "Bellhaven Senior Living (Parent Account)",
+        "billing_street": "640 Walnut Bottom Rd",
+        "billing_city": "Carlisle",
+        "billing_state": "PA",
+        "billing_zip": "17015",
+        "care_type": "Skilled Nursing",
+        "status": "Active",
+        "phone": "(260) 386-7765",
+        "lifetime_revenue": 0,
+        "outstanding_ar": 0,
+        "chow_current_account": "",
+        "duplicate_of_account": "",
+        "note": "",
+        "created_by_candidate": true,
+        "updated_at": "2026-12-02 20:18:21Z",
+        "id": "001E8922A16EDC29BF",
+        "street": "640 Walnut Bottom Rd",
+        "city": "Carlisle",
+        "state": "PA",
+        "zip": "17015"
+      }
+    },
+    "changes": {
+      "status": "Needs Review"
+    },
+    "api_calls": [
+      {
+        "method": "PATCH",
+        "path": "/accounts/001E8922A16EDC29BF",
+        "body": {
+          "status": "Needs Review"
+        }
+      }
+    ],
+    "sop_check": {
+      "lifetime_revenue": 0,
+      "outstanding_ar": 0,
+      "chow": false
+    },
+    "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
+  },
+  {
+    "id": 2022,
     "type": "needs_review",
     "account_id": "001R4PXTUD9R6FNN8V",
     "account_name": "Bellhaven of Defiance",
@@ -2890,7 +3102,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2019,
+    "id": 2023,
     "type": "needs_review",
     "account_id": "001JQER1RMYKNRLNME",
     "account_name": "Bellhaven of Goshen",
@@ -2943,7 +3155,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2020,
+    "id": 2024,
     "type": "needs_review",
     "account_id": "001NSHWKQD0YJLPQ20",
     "account_name": "Bellhaven of Kalamazoo",
@@ -2996,7 +3208,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2022,
+    "id": 2026,
     "type": "needs_review",
     "account_id": "001L3LGR6W69J8DYYV",
     "account_name": "Bellhaven of Maplewood",
@@ -3049,7 +3261,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2023,
+    "id": 2027,
     "type": "needs_review",
     "account_id": "0017597F6DCC74898B",
     "account_name": "Bellhaven of Marietta",
@@ -3061,10 +3273,10 @@
         "name": "Bellhaven of Marietta",
         "parent_id": "0015QAPLGS3FVYEEEM",
         "parent_name": "Bellhaven Senior Living (Parent Account)",
-        "billing_street": "",
-        "billing_city": "",
-        "billing_state": "",
-        "billing_zip": "",
+        "billing_street": "805 Colegate Dr",
+        "billing_city": "Marietta",
+        "billing_state": "OH",
+        "billing_zip": "45750",
         "care_type": "Skilled Nursing",
         "status": "Active",
         "phone": "(614) 337-1967",
@@ -3074,8 +3286,12 @@
         "duplicate_of_account": "",
         "note": "",
         "created_by_candidate": true,
-        "updated_at": "2026-12-02 20:05:14Z",
-        "id": "0017597F6DCC74898B"
+        "updated_at": "2026-12-02 20:18:20Z",
+        "id": "0017597F6DCC74898B",
+        "street": "805 Colegate Dr",
+        "city": "Marietta",
+        "state": "OH",
+        "zip": "45750"
       }
     },
     "changes": {
@@ -3098,56 +3314,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2024,
-    "type": "needs_review",
-    "account_id": "00178D3508D6B2A73A",
-    "account_name": "Bellhaven of Marietta",
-    "location_url": null,
-    "evidence": {
-      "website": null,
-      "crm": {
-        "account_id": "00178D3508D6B2A73A",
-        "name": "Bellhaven of Marietta",
-        "parent_id": "0015QAPLGS3FVYEEEM",
-        "parent_name": "Bellhaven Senior Living (Parent Account)",
-        "billing_street": "",
-        "billing_city": "",
-        "billing_state": "",
-        "billing_zip": "",
-        "care_type": "Skilled Nursing",
-        "status": "Active",
-        "phone": "(614) 337-1967",
-        "lifetime_revenue": 0,
-        "outstanding_ar": 0,
-        "chow_current_account": "",
-        "duplicate_of_account": "",
-        "note": "",
-        "created_by_candidate": true,
-        "updated_at": "2026-12-02 20:08:30Z",
-        "id": "00178D3508D6B2A73A"
-      }
-    },
-    "changes": {
-      "status": "Needs Review"
-    },
-    "api_calls": [
-      {
-        "method": "PATCH",
-        "path": "/accounts/00178D3508D6B2A73A",
-        "body": {
-          "status": "Needs Review"
-        }
-      }
-    ],
-    "sop_check": {
-      "lifetime_revenue": 0,
-      "outstanding_ar": 0,
-      "chow": false
-    },
-    "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
-  },
-  {
-    "id": 2026,
+    "id": 2030,
     "type": "needs_review",
     "account_id": "0015L38R1Z5947ZZP7",
     "account_name": "Bellhaven of Marion",
@@ -3200,7 +3367,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2027,
+    "id": 2031,
     "type": "needs_review",
     "account_id": "001KC1NG7EZDEKKA3T",
     "account_name": "Bellhaven of Meadville",
@@ -3253,7 +3420,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2028,
+    "id": 2032,
     "type": "needs_review",
     "account_id": "001AQGPZ5G5VRES536",
     "account_name": "Bellhaven of New Carlisle",
@@ -3306,7 +3473,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2029,
+    "id": 2033,
     "type": "needs_review",
     "account_id": "001EGU7BMJ942ZTRE6",
     "account_name": "Bellhaven of Owosso",
@@ -3359,7 +3526,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2031,
+    "id": 2035,
     "type": "needs_review",
     "account_id": "001UELXDAKFRKB8932",
     "account_name": "Bellhaven of Port Clinton",
@@ -3412,7 +3579,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2032,
+    "id": 2036,
     "type": "needs_review",
     "account_id": "001CF3LDWVRGL09P4F",
     "account_name": "Bellhaven of Portsmouth",
@@ -3465,7 +3632,7 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2033,
+    "id": 2037,
     "type": "needs_review",
     "account_id": "001MVVAPY6U5TVYRC4",
     "account_name": "Bellhaven of Saline",
@@ -3518,7 +3685,60 @@
     "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
   },
   {
-    "id": 2036,
+    "id": 2039,
+    "type": "needs_review",
+    "account_id": "00124F24D2772E820E",
+    "account_name": "Bellhaven of Tiffin",
+    "location_url": null,
+    "evidence": {
+      "website": null,
+      "crm": {
+        "account_id": "00124F24D2772E820E",
+        "name": "Bellhaven of Tiffin",
+        "parent_id": "0015QAPLGS3FVYEEEM",
+        "parent_name": "Bellhaven Senior Living (Parent Account)",
+        "billing_street": "45 St Lawrence Dr",
+        "billing_city": "Tiffin",
+        "billing_state": "OH",
+        "billing_zip": "44883",
+        "care_type": "Skilled Nursing",
+        "status": "Active",
+        "phone": "(260) 589-2589",
+        "lifetime_revenue": 0,
+        "outstanding_ar": 0,
+        "chow_current_account": "",
+        "duplicate_of_account": "",
+        "note": "",
+        "created_by_candidate": true,
+        "updated_at": "2026-12-02 20:18:21Z",
+        "id": "00124F24D2772E820E",
+        "street": "45 St Lawrence Dr",
+        "city": "Tiffin",
+        "state": "OH",
+        "zip": "44883"
+      }
+    },
+    "changes": {
+      "status": "Needs Review"
+    },
+    "api_calls": [
+      {
+        "method": "PATCH",
+        "path": "/accounts/00124F24D2772E820E",
+        "body": {
+          "status": "Needs Review"
+        }
+      }
+    ],
+    "sop_check": {
+      "lifetime_revenue": 0,
+      "outstanding_ar": 0,
+      "chow": false
+    },
+    "reason": "Bellhaven-family account with no location on the website; flagged for review, not inactivated or re-parented."
+  },
+  {
+    "id": 2041,
     "type": "needs_review",
     "account_id": "001W5G121A7SMRP58M",
     "account_name": "Bellhaven of Wooster",
