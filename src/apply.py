@@ -9,6 +9,10 @@ Only decisions with decision == "approved" are applied, in this order:
   3. CHOW links -- PATCH the old account's chow_current_account
 After every write the account is re-fetched and the changed fields are
 asserted to have landed. Results go to data/applied.json.
+
+Creates are idempotent: if an earlier partial run already created the
+account (same name, parent, street, city and state), the existing
+account is reused instead of creating a duplicate.
 """
 
 import argparse
@@ -18,6 +22,7 @@ from pathlib import Path
 
 from .config import BELLHAVEN_PARENT_ID
 from .crm import CRMClient
+from .normalize import normalize_street
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -55,6 +60,49 @@ def _verify(client, account_id, expected):
     return True
 
 
+def _created_id(created):
+    """Id of a newly created account, whatever shape the API returned."""
+    if not isinstance(created, dict):
+        return None
+    if created.get("id"):
+        return created["id"]
+    if created.get("account_id"):
+        return created["account_id"]
+    for key in ("account", "data"):
+        nested = created.get(key)
+        if isinstance(nested, dict):
+            if nested.get("id"):
+                return nested["id"]
+            if nested.get("account_id"):
+                return nested["account_id"]
+    return None
+
+
+def _find_existing_account_id(accounts, payload):
+    """Id of an account already matching the new-account payload, else None.
+
+    Matches on name, parent, normalized street, city and state. The
+    parent check matters for CHOWs, where the old account shares the
+    name and address but sits under a different parent.
+    """
+    target_street = normalize_street(payload.get("street", ""))
+    for account in accounts:
+        if (account.get("name") or "").strip().lower() != payload["name"].strip().lower():
+            continue
+        if (account.get("parent_id") or "") != payload.get("parent_id"):
+            continue
+        if normalize_street(account.get("street", "")) != target_street:
+            continue
+        if (account.get("city") or "").strip().lower() != payload["city"].strip().lower():
+            continue
+        if (account.get("state") or "").strip().upper() != payload["state"].strip().upper():
+            continue
+        account_id = account.get("id") or account.get("account_id")
+        if account_id:
+            return account_id
+    return None
+
+
 def apply_decisions(client, decisions, dry_run=False):
     """Apply approved decisions in phase order. Returns applied records."""
     approved = [d for d in decisions if d.get("decision") == "approved"]
@@ -84,17 +132,34 @@ def apply_decisions(client, decisions, dry_run=False):
         record(decision["id"], account_id)
 
     # Phase 2: create new accounts (plain creates and CHOW new accounts).
+    existing_accounts = [] if dry_run else client.list_accounts()
     for decision in approved:
         if decision["type"] not in PHASE_2_TYPES:
             continue
         payload = decision["new_account"]
-        print(f"[{decision['id']}] POST /accounts {payload}")
         if dry_run:
+            print(f"[{decision['id']}] POST /accounts {payload}")
             new_ids[decision["id"]] = "<new account id>"
         else:
-            created = client.create_account(payload)
-            new_ids[decision["id"]] = created.get("id")
-            _verify(client, new_ids[decision["id"]], payload)
+            new_id = _find_existing_account_id(existing_accounts, payload)
+            if new_id:
+                print(
+                    f"[{decision['id']}] account already exists, reusing {new_id}: "
+                    f"POST /accounts {payload} skipped"
+                )
+            else:
+                print(f"[{decision['id']}] POST /accounts {payload}")
+                created = client.create_account(payload)
+                new_id = _created_id(created)
+                if not new_id:
+                    new_id = _find_existing_account_id(client.list_accounts(), payload)
+                if not new_id:
+                    raise RuntimeError(
+                        f"Could not determine the id of the account created for "
+                        f"decision {decision['id']}: {created!r}"
+                    )
+            new_ids[decision["id"]] = new_id
+            _verify(client, new_id, payload)
         if decision["type"] == "create":
             record(decision["id"], new_ids[decision["id"]], new_ids[decision["id"]])
         else:  # chow: the record tracks the old account and the new one
