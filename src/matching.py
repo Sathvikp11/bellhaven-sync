@@ -63,7 +63,13 @@ def _strong_match(location, candidates):
 
 
 def new_account_payload(location):
-    """Build the CRM payload for a website location (Bellhaven parent, Active)."""
+    """Build the CRM payload for a website location (Bellhaven parent, Active).
+
+    The address is sent under both plain and billing_* names: the CRM
+    exposes it as "Billing street / city / state / zip" in some places
+    and as street/city/state/zip in others, and the create endpoint only
+    stores the billing_* variants.
+    """
     care_types = [normalize_care(c) for c in location.get("care_types", [])]
     return {
         "name": location["name"],
@@ -72,6 +78,10 @@ def new_account_payload(location):
         "city": location["city"],
         "state": location["state"],
         "zip": location["zip"],
+        "billing_street": location["street"],
+        "billing_city": location["city"],
+        "billing_state": location["state"],
+        "billing_zip": location["zip"],
         "care_type": care_types[0] if care_types else "",
         "phone": location.get("phone", ""),
         "status": "Active",
