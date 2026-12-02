@@ -20,10 +20,19 @@ Rules (the full write-up is in the README):
 - Bellhaven-family CRM accounts with no website location -> Needs Review.
 - Two CRM accounts sharing normalized (street, city, state) where one is
   the correct Bellhaven record -> the other is a duplicate of it.
+
+Note: not every CRM record carries an id (some use account_id, and a
+few carry neither). Records without any id are skipped -- they cannot
+be matched or updated through the API anyway.
 """
 
 from .config import BELLHAVEN_PARENT_ID
 from .normalize import normalize_care, normalize_name, normalize_street
+
+
+def _account_id(account):
+    """The CRM id for an account record (some records use account_id)."""
+    return account.get("id") or account.get("account_id")
 
 
 def sop_needs_chow(account):
@@ -81,7 +90,7 @@ def _proposal(proposal_id, ptype, location, account, changes, api_calls, reason)
     return {
         "id": proposal_id,
         "type": ptype,
-        "account_id": account.get("id") if account else None,
+        "account_id": _account_id(account) if account else None,
         "account_name": account.get("name") if account else None,
         "location_url": location.get("url") if location else None,
         "evidence": {"website": location, "crm": account},
@@ -93,7 +102,7 @@ def _proposal(proposal_id, ptype, location, account, changes, api_calls, reason)
 
 
 def _patch_call(account, changes):
-    return [{"method": "PATCH", "path": f"/accounts/{account['id']}", "body": changes}]
+    return [{"method": "PATCH", "path": f"/accounts/{_account_id(account)}", "body": changes}]
 
 
 def classify(location, account):
@@ -112,7 +121,7 @@ def classify(location, account):
             {"method": "POST", "path": "/accounts", "body": payload},
             {
                 "method": "PATCH",
-                "path": f"/accounts/{account['id']}",
+                "path": f"/accounts/{_account_id(account)}",
                 "body": {"chow_current_account": "<new account id>"},
             },
         ]
@@ -160,10 +169,12 @@ def match_locations(locations, accounts):
     proposal_id = 0
     for location in locations:
         proposal_id += 1
-        candidates = [a for a in accounts if _same_city_state(a, location)]
+        candidates = [
+            a for a in accounts if _same_city_state(a, location) and _account_id(a)
+        ]
         account = _strong_match(location, candidates)
         if account is not None:
-            matched_account_ids.add(account["id"])
+            matched_account_ids.add(_account_id(account))
             ptype, changes, api_calls, reason = classify(location, account)
             if ptype != "exact":
                 proposals.append(
@@ -188,7 +199,7 @@ def match_locations(locations, accounts):
                         "location_url": location.get("url"),
                         "location_name": location["name"],
                         "location_street": location["street"],
-                        "rejected_account_id": candidate.get("id"),
+                        "rejected_account_id": _account_id(candidate),
                         "rejected_account_name": candidate.get("name"),
                         "rejected_account_street": candidate.get("street"),
                         "reason": "Same city but different street -- different facility; "
@@ -232,6 +243,8 @@ def find_duplicates(accounts, locations, start_id=1000):
     """
     groups = {}
     for account in accounts:
+        if not _account_id(account):
+            continue
         key = (
             normalize_street(account.get("street", "")),
             (account.get("city") or "").strip().lower(),
@@ -248,10 +261,10 @@ def find_duplicates(accounts, locations, start_id=1000):
             continue
         survivor = max(group, key=lambda a: _duplicate_score(a, locations))
         for account in group:
-            if account["id"] == survivor["id"]:
+            if _account_id(account) == _account_id(survivor):
                 continue
             proposal_id += 1
-            changes = {"duplicate_of_account": survivor["id"], "status": "Inactive"}
+            changes = {"duplicate_of_account": _account_id(survivor), "status": "Inactive"}
             proposals.append(
                 _proposal(
                     proposal_id,
@@ -262,7 +275,7 @@ def find_duplicates(accounts, locations, start_id=1000):
                     _patch_call(account, changes),
                     f"{account.get('street')}, {account.get('city')} {account.get('state')} "
                     f"{account.get('zip', '')} -- same normalized address as survivor "
-                    f"{survivor.get('name')} ({survivor['id']}).",
+                    f"{survivor.get('name')} ({_account_id(survivor)}).",
                 )
             )
     return proposals
@@ -273,7 +286,10 @@ def find_needs_review(accounts, matched_account_ids, start_id=2000):
     proposals = []
     proposal_id = start_id
     for account in accounts:
-        if account["id"] in matched_account_ids:
+        account_id = _account_id(account)
+        if not account_id:
+            continue
+        if account_id in matched_account_ids:
             continue
         if not is_bellhaven_family(account):
             continue
