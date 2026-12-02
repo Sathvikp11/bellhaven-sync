@@ -51,7 +51,15 @@ class CRMClient:
         resp = self.session.post(f"{self.api_base}/accounts", json=payload, timeout=30)
         if resp.status_code != 201:
             resp.raise_for_status()
-        return resp.json()
+        data = resp.json()
+        if isinstance(data, dict) and not data.get("id"):
+            # The id may be nested under "account"/"data" or named account_id.
+            nested = data.get("account") or data.get("data")
+            if isinstance(nested, dict):
+                data["id"] = nested.get("id") or nested.get("account_id")
+            else:
+                data["id"] = data.get("account_id")
+        return data
 
     def update_account(self, account_id, payload):
         """PATCH /accounts/{id} with the fields to change."""
