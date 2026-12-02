@@ -1,0 +1,46 @@
+name: Daily sync
+
+on:
+  schedule:
+    - cron: "0 13 * * *"  # 07:00 America/Chicago daily
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Apply approved decisions to the CRM"
+        type: boolean
+        default: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run pipeline
+        env:
+          BELLHAVEN_API_TOKEN: ${{ secrets.BELLHAVEN_API_TOKEN }}
+        run: python -m src.pipeline
+
+      - name: Apply approved decisions
+        if: inputs.apply == true
+        env:
+          BELLHAVEN_API_TOKEN: ${{ secrets.BELLHAVEN_API_TOKEN }}
+        run: python -m src.apply --apply
+
+      - name: Commit updated data
+        run: |
+          git config user.name "bellhaven-sync-bot"
+          git config user.email "bellhaven-sync-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Daily sync: update data"
+          git push
