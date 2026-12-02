@@ -1,0 +1,311 @@
+[
+  {
+    "id": 1,
+    "type": "rename",
+    "account_id": "0010KJFP601YNTZVDA",
+    "from": "Arbors at Bellhaven Dayton",
+    "to": "The Arbors at Bellhaven - Dayton",
+    "reason": "2210 Salem Ave, Dayton OH 45406; website admin Ray Novak = CRM contact",
+    "decision": "approved"
+  },
+  {
+    "id": 2,
+    "type": "rename",
+    "account_id": "001RJ0D7Z5MAZN5HX5",
+    "from": "Bellhaven Health Care Center of Ashland",
+    "to": "Bellhaven Healthcare Centre of Ashland",
+    "reason": "1631 Claremont Ave, Ashland OH 44805; admin Carla Okafor matches",
+    "decision": "approved"
+  },
+  {
+    "id": 3,
+    "type": "rename",
+    "account_id": "001TZCSTBZFM6K5BGN",
+    "from": "Bellhaven Rehab and Nursing of Grove City",
+    "to": "Bellhaven Rehabilitation & Nursing of Grove City",
+    "reason": "3985 Broadway, Grove City OH 43123",
+    "decision": "approved"
+  },
+  {
+    "id": 4,
+    "type": "rename",
+    "account_id": "00191H7JR16471SZ34",
+    "from": "Bellhaven of Sycamore Ridge",
+    "to": "Bellhaven at Sycamore Ridge",
+    "reason": "7420 Sycamore Ridge Dr, Miamisburg OH 45342",
+    "decision": "approved"
+  },
+  {
+    "id": 5,
+    "type": "rename",
+    "account_id": "001RJU1X4NBWC1Q0G7",
+    "from": "Riverbend Manor Care Center",
+    "to": "Bellhaven of Chagrin Falls",
+    "reason": "150 River St, Chagrin Falls OH 44022; admin Dale Mabry matches",
+    "decision": "approved"
+  },
+  {
+    "id": 6,
+    "type": "rename",
+    "account_id": "0017MN2JYAJBDS8WQZ",
+    "from": "Sunny Acres Retirement Home",
+    "to": "Bellhaven Willow Creek",
+    "reason": "8060 Willow Creek Lane, Portage MI 49024",
+    "decision": "approved"
+  },
+  {
+    "id": 7,
+    "type": "rename",
+    "account_id": "0013NUZQHQUEZ8DXEG",
+    "from": "Chesterton Senior Commons",
+    "to": "Bellhaven of Chesterton",
+    "reason": "1250 Northwest Franklin St, Chesterton IN 46304; admin Karen Reyes and phone (216) 551-3978 match",
+    "decision": "approved"
+  },
+  {
+    "id": 8,
+    "type": "reparent",
+    "account_id": "001LGFPBJY4N9MB6KL",
+    "name": "Bellhaven Crossings of Lima",
+    "from_parent": "Harborview",
+    "reason": "Lifetime revenue $47,000, AR $0 — SOP allows direct re-parent; 3115 N Cole St, Lima OH 45801 matches website exactly",
+    "decision": "approved"
+  },
+  {
+    "id": 9,
+    "type": "reparent_rename",
+    "account_id": "001H1JMVZWP46D5VUF",
+    "from": "Cedar Trail of Zanesville",
+    "to": "Bellhaven of Zanesville",
+    "from_parent": "Cedar Trail",
+    "reason": "Revenue $0, AR $0; 2680 Maple Avenue, Zanesville OH 43701 matches website (2680 Maple Ave); admin Dale Amato matches",
+    "decision": "approved"
+  },
+  {
+    "id": 10,
+    "type": "reparent_rename",
+    "account_id": "001WR41PYNWXCAE2X4",
+    "from": "Kettering Care Centre",
+    "to": "Bellhaven of Kettering",
+    "from_parent": "Harborview",
+    "reason": "Revenue $0, AR $0; 3313 Wilmington Pike, Kettering OH 45429 matches website exactly. Judgment call: three CRM records share this address; this one chosen as survivor because it is the only one framed as a named facility with a parent link. The other two become duplicates (proposals 17-18).",
+    "decision": "approved"
+  },
+  {
+    "id": 11,
+    "type": "chow",
+    "old_account_id": "001A34WFSUYHCRBLFT",
+    "old_name": "Bellhaven of Marietta",
+    "old_parent": "Cedar Trail",
+    "new_account": {
+      "name": "Bellhaven of Marietta",
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "street": "805 Colegate Dr",
+      "city": "Marietta",
+      "state": "OH",
+      "zip": "45750",
+      "care_type": "Skilled Nursing",
+      "phone": "(614) 337-1967",
+      "status": "Active"
+    },
+    "reason": "805 Colegate Drive, Marietta OH 45750, $51,250 revenue, $3,800 AR — revenue>0 AND AR>0 forces CHOW",
+    "decision": "approved"
+  },
+  {
+    "id": 12,
+    "type": "chow",
+    "old_account_id": "001U6RW32TY0WSXZZB",
+    "old_name": "Bellhaven of Tiffin",
+    "old_parent": "Cedar Trail",
+    "new_account": {
+      "name": "Bellhaven of Tiffin",
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "street": "45 St Lawrence Dr",
+      "city": "Tiffin",
+      "state": "OH",
+      "zip": "44883",
+      "care_type": "Skilled Nursing",
+      "phone": "(260) 589-2589",
+      "status": "Active"
+    },
+    "reason": "45 St Lawrence Dr, Tiffin OH 44883, $84,000 revenue, $12,400 AR — revenue>0 AND AR>0 forces CHOW",
+    "decision": "approved"
+  },
+  {
+    "id": 13,
+    "type": "duplicate",
+    "account_id": "0011AB44D05WLA9HTX",
+    "name": "Cedar Trail of Monroe",
+    "duplicate_of": "001U1750VLVJAGG1S5",
+    "reason": "750 Stewart Road, Monroe MI 48162 — same normalized street+city+zip as survivor Bellhaven Gardens of Monroe (750 Stewart Rd)",
+    "decision": "approved"
+  },
+  {
+    "id": 14,
+    "type": "duplicate",
+    "account_id": "00159PL81N38KM4FHM",
+    "name": "Monroe Gardens Care Center",
+    "duplicate_of": "001U1750VLVJAGG1S5",
+    "reason": "Harborview, 750 Stewart Rd, Monroe MI 48162 — same address as survivor",
+    "decision": "approved"
+  },
+  {
+    "id": 15,
+    "type": "duplicate",
+    "account_id": "001JD2MWRA74LTSN24",
+    "name": "Harborview Nursing & Rehab of Port Clinton",
+    "duplicate_of": "001UELXDAKFRKB8932",
+    "reason": "1420 Harbor Point Drive, Port Clinton OH 43452 — same address as survivor Bellhaven of Port Clinton (1420 Harbor Point Dr; contacts Angela McAllister, Brenda Whitfield)",
+    "decision": "approved"
+  },
+  {
+    "id": 16,
+    "type": "duplicate",
+    "account_id": "001BLYF02K97SZLZHH",
+    "name": "Harborview Shores of Erie",
+    "duplicate_of": "001CVBBCSDM7YHN220",
+    "reason": "4930 West Lake Road, Erie PA 16505 — same address as survivor Bellhaven Shores of Erie (4930 W Lake Rd; contact Angela Quinn)",
+    "decision": "approved"
+  },
+  {
+    "id": 17,
+    "type": "duplicate",
+    "account_id": "0016KTS1UAWBRXS09J",
+    "name": "Kettering Nursing & Rehabilitation",
+    "duplicate_of": "001WR41PYNWXCAE2X4",
+    "reason": "No parent, 3313 Wilmington Pike, Kettering OH 45429, $0/$0 — same address as Kettering survivor",
+    "decision": "approved"
+  },
+  {
+    "id": 18,
+    "type": "duplicate",
+    "account_id": "001B7XZAA3AFALS9GP",
+    "name": "Kettering Senior Campus",
+    "duplicate_of": "001WR41PYNWXCAE2X4",
+    "reason": "Cedar Trail, 3313 Wilmington Pk, Kettering OH 45429, $0/$0 — same address as Kettering survivor",
+    "decision": "approved"
+  },
+  {
+    "id": 19,
+    "type": "duplicate",
+    "account_id": "001QU150PM4Z15UA71",
+    "name": "Bellhaven of Owosso",
+    "duplicate_of": "001EGU7BMJ942ZTRE6",
+    "reason": "1120 West Main Street, Owosso MI 48867, contact Tricia Lindqvist — same address as survivor (1120 W Main St, phone (734) 503-1363, Administrator Gloria Lambert; website lists Gloria Lambert and (734) 503-1363, exact match to survivor)",
+    "decision": "approved"
+  },
+  {
+    "id": 20,
+    "type": "needs_review",
+    "account_id": "00116ETS45BL7DTQP7",
+    "name": "Bellhaven Care Center of Alliance",
+    "reason": "1785 Freshley Ave, Alliance OH 44601, Skilled Nursing, $0/$0 — no website location",
+    "decision": "approved"
+  },
+  {
+    "id": 21,
+    "type": "needs_review",
+    "account_id": "0016PVXH4B25HWR7QE",
+    "name": "Bellhaven of Coldwater",
+    "reason": "90 N Michigan Ave, Coldwater MI 49036, Assisted Living, $0/$0 — no website location",
+    "decision": "approved"
+  },
+  {
+    "id": 22,
+    "type": "needs_review",
+    "account_id": "001SXSF4ELF0Z2LGDM",
+    "name": "Bellhaven of Sandusky",
+    "reason": "2715 Columbus Ave, Sandusky OH 44870, Skilled Nursing, $130,000 revenue / $5,200 AR; contact Frank Dietz — no website location; website absence alone does not prove a sale/closure",
+    "decision": "approved"
+  },
+  {
+    "id": 23,
+    "type": "needs_review",
+    "account_id": "001UKEFGADQ8YCZ4YM",
+    "name": "Bellhaven Meadows of Findlay",
+    "reason": "1800 N Blanchard St, Findlay OH 45840, Assisted Living, $22,000 / $0 AR; contact Sam Pruitt — no website location; also has NO parent link, flagged but not fixed by inventing ownership",
+    "decision": "approved"
+  },
+  {
+    "id": 24,
+    "type": "create",
+    "new_account": {
+      "name": "Bellhaven of Batavia",
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "street": "2000 Hospital Dr",
+      "city": "Batavia",
+      "state": "OH",
+      "zip": "45103",
+      "care_type": "Skilled Nursing",
+      "phone": "(231) 698-3092",
+      "status": "Active"
+    },
+    "reason": "Website lists it; 0 CRM records in Batavia; admin Elaine Lindqvist",
+    "decision": "approved"
+  },
+  {
+    "id": 25,
+    "type": "create",
+    "new_account": {
+      "name": "Bellhaven of Carlisle",
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "street": "640 Walnut Bottom Rd",
+      "city": "Carlisle",
+      "state": "PA",
+      "zip": "17015",
+      "care_type": "Skilled Nursing",
+      "phone": "(260) 386-7765",
+      "status": "Active"
+    },
+    "reason": "Website lists it; 0 CRM records in Carlisle (city search only hit New Carlisle, OH — a different facility); admin Ken Ashby",
+    "decision": "approved"
+  },
+  {
+    "id": 26,
+    "type": "create",
+    "new_account": {
+      "name": "Amberly Manor",
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "street": "4390 Darrow Rd",
+      "city": "Hudson",
+      "state": "OH",
+      "zip": "44236",
+      "care_type": "Assisted Living",
+      "phone": "(330) 228-4392",
+      "status": "Active"
+    },
+    "reason": "Website lists it; 0 CRM records in Hudson; admin Tom Trent. NOT the CRM's Amberly Manor in Colorado Springs, CO (Juniper Point) — different city/state/facility; that record stays untouched",
+    "decision": "approved"
+  },
+  {
+    "id": 27,
+    "type": "create",
+    "new_account": {
+      "name": "Bellhaven at Union Square",
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "street": "118 Union Square Dr",
+      "city": "New Albany",
+      "state": "OH",
+      "zip": "43054",
+      "care_type": "Assisted Living",
+      "phone": "(330) 519-9639",
+      "status": "Active"
+    },
+    "reason": "Website lists it; admin Phil Holloway. The CRM's Union Square Senior Living (Juniper Point, 240 Market St, New Albany OH 43054) is a DIFFERENT facility at a different street — it stays untouched. Name+city+care match but street/admin/phone all differ, so create rather than re-parent.",
+    "decision": "approved"
+  },
+  {
+    "type": "no_action",
+    "account_id": "001GNU41AVXZRLLJ9P",
+    "name": "Union Square Senior Living",
+    "decision": "rejected",
+    "reason": "Juniper Point, 240 Market St, New Albany — different facility; do not re-parent/rename"
+  },
+  {
+    "type": "no_action",
+    "account_id": "0019M1Z45PGV2DJ971",
+    "name": "Maplewood Senior Care Center",
+    "decision": "rejected",
+    "reason": "Stonebridge, 431 Main St, Maplewood OH 44280, Skilled Nursing — different facility from Bellhaven of Maplewood (001L3LGR6W69J8DYYV, 210 Orchard Ln, Maplewood OH 44280, Assisted Living). Same city + similar name, different street AND different care type = different facility. Leave untouched."
+  }
+]
