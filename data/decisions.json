@@ -295,6 +295,15 @@
     "decision": "approved"
   },
   {
+    "id": 28,
+    "type": "duplicate",
+    "account_id": "00178D3508D6B2A73A",
+    "name": "Bellhaven of Marietta",
+    "duplicate_of": "0017597F6DCC74898B",
+    "reason": "Created by the failed workflow run #3 (Dec 2, 2026) when the apply step crashed before the address was stored; duplicate of the repaired Bellhaven of Marietta account 0017597F6DCC74898B (same name, parent, care type and phone, no address). Marked duplicate/inactive rather than deleted.",
+    "decision": "approved"
+  },
+  {
     "type": "no_action",
     "account_id": "001GNU41AVXZRLLJ9P",
     "name": "Union Square Senior Living",
