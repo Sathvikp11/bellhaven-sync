@@ -9,6 +9,32 @@ import requests
 from .config import API_BASE, TOKEN
 
 
+def _normalize_account(account):
+    """Normalize one account record read from the API.
+
+    The API exposes the address under billing_* names in some places
+    (the CRM browser labels them "Billing street" / "Billing city /
+    state / zip") and under plain street/city/state/zip in others, so
+    fill the plain fields from the billing_* aliases when they are
+    missing. Also maps account_id onto id.
+    """
+    if not isinstance(account, dict):
+        return account
+    if "id" not in account and account.get("account_id"):
+        account["id"] = account["account_id"]
+    for plain, billing in (
+        ("street", "billing_street"),
+        ("city", "billing_city"),
+        ("state", "billing_state"),
+        ("zip", "billing_zip"),
+    ):
+        if not account.get(plain) and account.get(billing):
+            account[plain] = account[billing]
+    if not account.get("zip") and account.get("billing_postal_code"):
+        account["zip"] = account["billing_postal_code"]
+    return account
+
+
 class CRMClient:
     """Authenticated client for the Meridian CRM accounts API."""
 
@@ -32,9 +58,7 @@ class CRMClient:
             if isinstance(batch, dict):
                 batch = batch.get("accounts", batch.get("data", []))
             for account in batch:
-                # Some records carry account_id instead of id.
-                if "id" not in account and account.get("account_id"):
-                    account["id"] = account["account_id"]
+                _normalize_account(account)
             accounts.extend(batch)
             if len(batch) < page_size:
                 break
@@ -44,7 +68,7 @@ class CRMClient:
     def get_account(self, account_id):
         resp = self.session.get(f"{self.api_base}/accounts/{account_id}", timeout=30)
         resp.raise_for_status()
-        return resp.json()
+        return _normalize_account(resp.json())
 
     def create_account(self, payload):
         """POST /accounts; the API returns 201 with the created account."""
@@ -59,7 +83,7 @@ class CRMClient:
                 data["id"] = nested.get("id") or nested.get("account_id")
             else:
                 data["id"] = data.get("account_id")
-        return data
+        return _normalize_account(data)
 
     def update_account(self, account_id, payload):
         """PATCH /accounts/{id} with the fields to change."""
