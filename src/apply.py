@@ -11,8 +11,10 @@ After every write the account is re-fetched and the changed fields are
 asserted to have landed. Results go to data/applied.json.
 
 Creates are idempotent: if an earlier partial run already created the
-account (same name, parent, street, city and state), the existing
-account is reused instead of creating a duplicate.
+account (same name and parent, plus the same street/city/state or the
+same phone), the existing account is reused instead of creating a
+duplicate, and any fields the earlier run failed to store are repaired
+with a PATCH.
 """
 
 import argparse
@@ -60,6 +62,22 @@ def _verify(client, account_id, expected):
     return True
 
 
+def _create_payload(new_account):
+    """The POST/PATCH body for a new account.
+
+    The address is sent under both plain and billing_* names: the CRM
+    exposes it as "Billing street / city / state / zip" in some places
+    and as street/city/state/zip in others, and the create endpoint only
+    stores the billing_* variants.
+    """
+    payload = dict(new_account)
+    payload.setdefault("billing_street", new_account.get("street"))
+    payload.setdefault("billing_city", new_account.get("city"))
+    payload.setdefault("billing_state", new_account.get("state"))
+    payload.setdefault("billing_zip", new_account.get("zip"))
+    return payload
+
+
 def _created_id(created):
     """Id of a newly created account, whatever shape the API returned."""
     if not isinstance(created, dict):
@@ -81,9 +99,11 @@ def _created_id(created):
 def _find_existing_account_id(accounts, payload):
     """Id of an account already matching the new-account payload, else None.
 
-    Matches on name, parent, normalized street, city and state. The
-    parent check matters for CHOWs, where the old account shares the
-    name and address but sits under a different parent.
+    Matches on name and parent, plus the same normalized street/city/state
+    -- or the same phone, which also catches accounts an earlier partial
+    run created without an address. The parent check matters for CHOWs,
+    where the old account shares the name (and address) but sits under a
+    different parent.
     """
     target_street = normalize_street(payload.get("street", ""))
     for account in accounts:
@@ -91,11 +111,11 @@ def _find_existing_account_id(accounts, payload):
             continue
         if (account.get("parent_id") or "") != payload.get("parent_id"):
             continue
-        if normalize_street(account.get("street", "")) != target_street:
-            continue
-        if (account.get("city") or "").strip().lower() != payload["city"].strip().lower():
-            continue
-        if (account.get("state") or "").strip().upper() != payload["state"].strip().upper():
+        street_ok = normalize_street(account.get("street", "")) == target_street
+        city_ok = (account.get("city") or "").strip().lower() == payload["city"].strip().lower()
+        state_ok = (account.get("state") or "").strip().upper() == payload["state"].strip().upper()
+        phone_ok = bool(payload.get("phone")) and (account.get("phone") or "") == payload["phone"]
+        if not ((street_ok and city_ok and state_ok) or phone_ok):
             continue
         account_id = account.get("id") or account.get("account_id")
         if account_id:
@@ -137,19 +157,21 @@ def apply_decisions(client, decisions, dry_run=False):
         if decision["type"] not in PHASE_2_TYPES:
             continue
         payload = decision["new_account"]
+        create_payload = _create_payload(payload)
         if dry_run:
-            print(f"[{decision['id']}] POST /accounts {payload}")
+            print(f"[{decision['id']}] POST /accounts {create_payload}")
             new_ids[decision["id"]] = "<new account id>"
         else:
             new_id = _find_existing_account_id(existing_accounts, payload)
             if new_id:
                 print(
-                    f"[{decision['id']}] account already exists, reusing {new_id}: "
-                    f"POST /accounts {payload} skipped"
+                    f"[{decision['id']}] account already exists, reusing {new_id}; "
+                    f"repairing with PATCH /accounts/{new_id} {create_payload}"
                 )
+                client.update_account(new_id, create_payload)
             else:
-                print(f"[{decision['id']}] POST /accounts {payload}")
-                created = client.create_account(payload)
+                print(f"[{decision['id']}] POST /accounts {create_payload}")
+                created = client.create_account(create_payload)
                 new_id = _created_id(created)
                 if not new_id:
                     new_id = _find_existing_account_id(client.list_accounts(), payload)
